@@ -1,0 +1,35 @@
+relationship rel_cell_week
+	fromColumn: kpi_cell.target_week
+	toColumn: dim_week.week
+
+relationship rel_cell_method
+	fromColumn: kpi_cell.method
+	toColumn: dim_method.method
+
+relationship rel_cell_cat
+	fromColumn: kpi_cell.cat_id
+	toColumn: dim_category.cat_id
+
+relationship rel_exc_cat
+	fromColumn: exceptions.cat_id
+	toColumn: dim_category.cat_id
+
+relationship rel_exc_review
+	fromColumn: exceptions.review
+	toColumn: dim_review.review
+
+relationship rel_tot_review
+	fromColumn: review_totals.review
+	toColumn: dim_review.review
+
+relationship rel_tot_cat
+	fromColumn: review_totals.cat_id
+	toColumn: dim_category.cat_id
+
+relationship rel_curve_method
+	fromColumn: stock_curve.method
+	toColumn: dim_method.method
+
+relationship rel_95_method
+	fromColumn: stock_at_95.method
+	toColumn: dim_method.method

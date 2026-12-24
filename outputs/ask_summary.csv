@@ -1,0 +1,5 @@
+model,part,questions,right,wrong answer,answered what it should decline,no valid form
+keyword_rules_no_ai,tuning,16,11,4,1.0,0.0
+keyword_rules_no_ai,unseen,20,9,7,4.0,0.0
+ollama_qwen3_4b_instruct,tuning,16,14,1,0.0,1.0
+ollama_qwen3_4b_instruct,unseen,20,17,3,0.0,0.0

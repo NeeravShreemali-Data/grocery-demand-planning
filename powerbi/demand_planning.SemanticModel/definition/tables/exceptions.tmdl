@@ -1,0 +1,90 @@
+table exceptions
+
+	/// Item-store pairs on the exception list
+	measure 'Listed Items' = COUNTROWS ( exceptions )
+		formatString: #,0
+
+	/// Units of error times shelf price, over 4 weeks
+	measure 'Listed Error Value' = SUM ( exceptions[error_value] )
+		formatString: $#,0
+
+	/// Of the error value of every item in the same reviews and categories
+	measure 'Share of Error Value' = DIVIDE ( [Listed Error Value], SUM ( review_totals[error_value] ) )
+		formatString: 0.0%
+
+	/// Listed items where the forecast was above sales
+	measure 'Share Over-forecast' = DIVIDE ( SUM ( exceptions[over] ), [Listed Items] )
+		formatString: 0.0%
+
+	/// Units sold in the 4 weeks
+	measure 'Units in Review' = SUM ( exceptions[units] )
+		formatString: #,0
+
+	/// Units forecast for the 4 weeks
+	measure 'Forecast in Review' = SUM ( exceptions[forecast] )
+		formatString: #,0
+
+	column review
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: review
+
+	column cat_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cat_id
+
+	column dept_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dept_id
+
+	column item_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: item_id
+
+	column store_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column rank_in_category
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: rank_in_category
+
+	column units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: units
+
+	column forecast
+		dataType: double
+		summarizeBy: none
+		sourceColumn: forecast
+
+	column error_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: error_value
+
+	column over
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: over
+
+	column reason
+		dataType: string
+		summarizeBy: none
+		sourceColumn: reason
+
+	partition exceptions = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\exceptions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"review", Int64.Type}, {"cat_id", type text}, {"dept_id", type text}, {"item_id", type text}, {"store_id", type text}, {"rank_in_category", Int64.Type}, {"units", Int64.Type}, {"forecast", type number}, {"error_value", type number}, {"over", Int64.Type}, {"reason", type text}}, "en-US")
+				in
+					Typed

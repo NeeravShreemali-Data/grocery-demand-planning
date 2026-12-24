@@ -1,0 +1,84 @@
+table kpi_cell
+
+	/// Sum of absolute errors divided by units sold
+	measure 'WMAPE' = DIVIDE ( SUM ( kpi_cell[abs_error] ), SUM ( kpi_cell[units] ) )
+		formatString: 0.0%
+
+	/// Forecast minus sold, divided by units sold. Above zero is too high
+	measure 'Bias' = DIVIDE ( SUM ( kpi_cell[error] ), SUM ( kpi_cell[units] ) )
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// WMAPE of the ML model
+	measure 'WMAPE in use' = CALCULATE ( [WMAPE], REMOVEFILTERS ( dim_method ), dim_method[method] = "ml_mean" )
+		formatString: 0.0%
+
+	/// WMAPE of repeating last week's sales
+	measure 'WMAPE naive' = CALCULATE ( [WMAPE], REMOVEFILTERS ( dim_method ), dim_method[method] = "naive" )
+		formatString: 0.0%
+
+	/// Points of WMAPE the ML model saves against repeating last week
+	measure 'Forecast Value Added pts' = ( [WMAPE naive] - [WMAPE in use] ) * 100
+		formatString: +0.0;-0.0;0.0
+
+	/// Bias of the ML model
+	measure 'Bias in use' = CALCULATE ( [Bias], REMOVEFILTERS ( dim_method ), dim_method[method] = "ml_mean" )
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Counted once per week, from the 1-week-ahead rows
+	measure 'Units Sold' = CALCULATE ( SUM ( kpi_cell[units] ), REMOVEFILTERS ( dim_method ), dim_method[method] = "ml_mean", kpi_cell[horizon] = 1 )
+		formatString: #,0
+
+	column target_week
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: target_week
+
+	column horizon
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: horizon
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+
+	column cat_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cat_id
+
+	column dept_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: dept_id
+
+	column store_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column units
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: units
+
+	column abs_error
+		dataType: double
+		summarizeBy: none
+		sourceColumn: abs_error
+
+	column error
+		dataType: double
+		summarizeBy: none
+		sourceColumn: error
+
+	partition kpi_cell = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\kpi_cell.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"target_week", Int64.Type}, {"horizon", Int64.Type}, {"method", type text}, {"cat_id", type text}, {"dept_id", type text}, {"store_id", type text}, {"units", Int64.Type}, {"abs_error", type number}, {"error", type number}}, "en-US")
+				in
+					Typed

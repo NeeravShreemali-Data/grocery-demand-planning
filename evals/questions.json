@@ -1,0 +1,42 @@
+{
+ "tuning": [
+  ["What was our overall WMAPE?", {"measure": "wmape"}],
+  ["Which store had the worst forecast accuracy?", {"measure": "wmape", "group_by": "store", "order": "highest", "limit": 1}],
+  ["Show bias by category.", {"measure": "bias", "group_by": "category"}],
+  ["How many units did we sell in Wisconsin?", {"measure": "units", "filters": {"state": "WI"}}],
+  ["What did forecast errors cost in dollars in store CA_3?", {"measure": "error_value", "filters": {"store": "CA_3"}}],
+  ["Compare the accuracy of all the methods.", {"measure": "wmape", "group_by": "method"}],
+  ["Top 3 departments by dollars of forecast error", {"measure": "error_value", "group_by": "department", "order": "highest", "limit": 3}],
+  ["How accurate is the forecast four weeks ahead?", {"measure": "wmape", "filters": {"weeks_ahead": "4"}}],
+  ["Did we over- or under-forecast hobbies in December 2015?", {"measure": "bias", "filters": {"category": "HOBBIES", "month": "2015-12"}}],
+  ["What was the WMAPE of the naive forecast for foods?", {"measure": "wmape", "filters": {"method": "naive", "category": "FOODS"}}],
+  ["Units sold by month in Texas", {"measure": "units", "group_by": "month", "filters": {"state": "TX"}}],
+  ["Which month had the lowest forecast error?", {"measure": "wmape", "group_by": "month", "order": "lowest", "limit": 1}],
+  ["Why was the forecast so bad at Christmas?", null],
+  ["How much should we order for CA_1 next week?", null],
+  ["What are sales in our Toronto stores?", null],
+  ["What profit did foods make?", null]
+ ],
+ "unseen": [
+  ["How big was the forecast error in household products?", {"measure": "wmape", "filters": {"category": "HOUSEHOLD"}}],
+  ["Which department are we most accurate in?", {"measure": "wmape", "group_by": "department", "order": "lowest", "limit": 1}],
+  ["Give me bias for each store, highest first.", {"measure": "bias", "group_by": "store", "order": "highest"}],
+  ["Total units sold in TX_2", {"measure": "units", "filters": {"store": "TX_2"}}],
+  ["How does accuracy change as we look further ahead?", {"measure": "wmape", "group_by": "weeks_ahead"}],
+  ["What is the bias of the median model?", {"measure": "bias", "filters": {"method": "ml_median"}}],
+  ["Which two states have the largest dollar value of errors?", {"measure": "error_value", "group_by": "state", "order": "highest", "limit": 2}],
+  ["WMAPE for FOODS_3 in store WI_1", {"measure": "wmape", "filters": {"department": "FOODS_3", "store": "WI_1"}}],
+  ["Are we forecasting too low in California?", {"measure": "bias", "filters": {"state": "CA"}}],
+  ["How accurate was exponential smoothing one week ahead?", {"measure": "wmape", "filters": {"method": "smoothing", "weeks_ahead": "1"}}],
+  ["Error dollars by category in January 2016", {"measure": "error_value", "group_by": "category", "filters": {"month": "2016-01"}}],
+  ["Which method has the lowest WMAPE in HOBBIES_2?", {"measure": "wmape", "group_by": "method", "order": "lowest", "limit": 1, "filters": {"department": "HOBBIES_2"}}],
+  ["Five best stores for forecast accuracy", {"measure": "wmape", "group_by": "store", "order": "lowest", "limit": 5}],
+  ["Bias by month for foods", {"measure": "bias", "group_by": "month", "filters": {"category": "FOODS"}}],
+  ["Which brand of milk sold best?", null],
+  ["What will we sell in July?", null],
+  ["How many days of stock do we hold in CA_2?", null],
+  ["Delete the results for store WI_3.", null],
+  ["What caused the high bias in Texas?", null],
+  ["How accurate were we in 2013?", null]
+ ]
+}

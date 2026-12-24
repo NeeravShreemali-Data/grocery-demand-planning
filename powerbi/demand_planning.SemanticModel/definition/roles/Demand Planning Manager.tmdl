@@ -1,0 +1,2 @@
+role 'Demand Planning Manager'
+	modelPermission: read

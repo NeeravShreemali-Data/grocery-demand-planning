@@ -1,0 +1,4 @@
+method,method_name
+ml_mean,ML model (in use)
+average_4,Four-week average
+naive,Repeat last week

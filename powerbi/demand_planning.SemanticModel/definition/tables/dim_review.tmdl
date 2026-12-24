@@ -1,0 +1,21 @@
+table dim_review
+
+	column review
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: review
+
+	column 'Review period'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Review period
+
+	partition dim_review = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\dim_review.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"review", Int64.Type}, {"Review period", type text}}, "en-US")
+				in
+					Typed

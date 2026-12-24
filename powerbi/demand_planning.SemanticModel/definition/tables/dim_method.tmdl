@@ -1,0 +1,21 @@
+table dim_method
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+
+	column method_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method_name
+
+	partition dim_method = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\dim_method.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"method", type text}, {"method_name", type text}}, "en-US")
+				in
+					Typed

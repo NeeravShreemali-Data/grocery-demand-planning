@@ -1,0 +1,26 @@
+table stock_at_95
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+
+	column stock_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: stock_value
+
+	column weeks_of_supply
+		dataType: double
+		summarizeBy: none
+		sourceColumn: weeks_of_supply
+
+	partition stock_at_95 = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\stock_at_95.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"method", type text}, {"stock_value", type number}, {"weeks_of_supply", type number}}, "en-US")
+				in
+					Typed

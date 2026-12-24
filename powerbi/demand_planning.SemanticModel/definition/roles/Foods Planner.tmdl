@@ -1,0 +1,4 @@
+role 'Foods Planner'
+	modelPermission: read
+
+	tablePermission dim_category = dim_category[cat_id] = "FOODS"

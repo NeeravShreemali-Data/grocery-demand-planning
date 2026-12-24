@@ -1,0 +1,27 @@
+table dim_week
+
+	column week
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: week
+
+	column week_start
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: week_start
+
+	column events
+		dataType: string
+		summarizeBy: none
+		sourceColumn: events
+
+	partition dim_week = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\dim_week.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"week", Int64.Type}, {"week_start", type date}, {"events", type text}}, "en-US")
+				in
+					Typed

@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table kpi_cell
+ref table exceptions
+ref table review_totals
+ref table stock_curve
+ref table stock_at_95
+ref table dim_week
+ref table dim_method
+ref table dim_category
+ref table dim_review
+
+ref role 'Demand Planning Manager'
+ref role 'Foods Planner'
+ref role 'Hobbies Planner'
+ref role 'Household Planner'

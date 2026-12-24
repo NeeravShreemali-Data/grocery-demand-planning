@@ -1,0 +1,31 @@
+table review_totals
+
+	column review
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: review
+
+	column cat_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: cat_id
+
+	column items
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: items
+
+	column error_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: error_value
+
+	partition review_totals = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\review_totals.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"review", Int64.Type}, {"cat_id", type text}, {"items", Int64.Type}, {"error_value", type number}}, "en-US")
+				in
+					Typed

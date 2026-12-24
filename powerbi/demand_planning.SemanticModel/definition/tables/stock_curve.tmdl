@@ -1,0 +1,52 @@
+table stock_curve
+
+	/// Units sold divided by units wanted in the simulation
+	measure 'Fill Rate' = AVERAGE ( stock_curve[fill_rate] )
+		formatString: 0.0%
+
+	/// Average stock at the end of the week, at shelf price
+	measure 'Stock Value $k' = AVERAGE ( stock_curve[stock_value] ) / 1000
+		formatString: #,0
+
+	/// Stock needed for a 95% fill rate
+	measure 'Stock at 95% $k' = CALCULATE ( SUM ( stock_at_95[stock_value] ) / 1000 )
+		formatString: #,0
+
+	/// The same stock in weeks of sales
+	measure 'Weeks at 95%' = SUM ( stock_at_95[weeks_of_supply] )
+		formatString: 0.00
+
+	column method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: method
+
+	column z
+		dataType: double
+		summarizeBy: none
+		sourceColumn: z
+
+	column fill_rate
+		dataType: double
+		summarizeBy: none
+		sourceColumn: fill_rate
+
+	column stock_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: stock_value
+
+	column weeks_of_supply
+		dataType: double
+		summarizeBy: none
+		sourceColumn: weeks_of_supply
+
+	partition stock_curve = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents("C:\demand-powerbi\stock_curve.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Typed = Table.TransformColumnTypes(Promoted, {{"method", type text}, {"z", type number}, {"fill_rate", type number}, {"stock_value", type number}, {"weeks_of_supply", type number}}, "en-US")
+				in
+					Typed

@@ -1,0 +1,7 @@
+# Tested with Python 3.13 and these versions
+pandas>=3.0
+numpy>=2.5
+duckdb>=2.0
+lightgbm>=4.7
+matplotlib>=3.11
+pytest>=9.1
