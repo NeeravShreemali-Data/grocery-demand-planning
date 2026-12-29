@@ -90,3 +90,7 @@ python -m pytest              # 46 tests; those that need the data are skipped w
 - [M5 Forecasting - Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy), Kaggle; [M5 methods repository](https://github.com/Mcompetitions/M5-methods).
 
 Built with an AI coding assistant; what it did and how the work was checked is in [docs/06_ai_usage_log.md](docs/06_ai_usage_log.md).
+
+---
+
+**Neerav Shreemali** · [Portfolio](https://neerav-shreemali.pages.dev/) · [LinkedIn](https://www.linkedin.com/in/neerav-shreemali-75333b152/) · [GitHub](https://github.com/NeeravShreemali-Data)
